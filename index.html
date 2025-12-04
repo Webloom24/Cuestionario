@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style>.lw { font-size: 60px; }</style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Web - Webloom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+            --shadow: 0 10px 40px rgba(99, 102, 241, 0.1);
+            --shadow-lg: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box h3::before {
+            content: "ℹ️";
+            font-size: 1.5rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            color: var(--gray);
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        /* Section */
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .form-label.required::after {
+            content: " *";
+            color: #EF4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Checkbox Groups */
+        .checkbox-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        /* Radio Groups */
+        .radio-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .radio-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.03);
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .radio-item label {
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .radio-description {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.1));
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .alert-box p {
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .alert-box strong {
+            color: var(--primary);
+        }
+
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .header h2 {
+                font-size: 1.4rem;
+            }
+
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 16px;
+            }
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.6s ease-out 0.3s both;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🌐 Webloom</div>
+            <h2>Cuestionario para tu Sitio Web</h2>
+            <p>Completa este formulario para que podamos crear el sitio web perfecto para tu negocio. La información será enviada directamente a nuestro WhatsApp.</p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h3>¿Cómo funciona?</h3>
+            <ul>
+                <li><strong>Completas</strong> el cuestionario con la información de tu negocio (toma 10 minutos)</li>
+                <li><strong>Click en "Enviar"</strong> al final del formulario</li>
+                <li><strong>Se abrirá WhatsApp</strong> con toda tu información organizada y lista</li>
+                <li><strong>Envías el mensaje</strong> y yo recibo todos los detalles de tu proyecto</li>
+                <li><strong>Te respondo</strong> con el concepto creativo, presupuesto y tiempo de entrega</li>
+            </ul>
+        </div>
+
+        <!-- Instructions Box -->
+        <div class="info-box" style="background: rgba(255, 255, 255, 0.95); border-left: 4px solid var(--secondary);">
+            <h3 style="color: var(--secondary);">💡 Instrucciones Importantes</h3>
+            <ul>
+                <li><strong>No te preocupes si no sabes algo:</strong> En muchas preguntas encontrarás la opción "No sé" o "Ayúdame a decidir". Está bien marcarlo, yo te ayudo después.</li>
+                <li><strong>No hay respuestas incorrectas:</strong> Toda la información que me des es valiosa, incluso si no estás 100% seguro.</li>
+                <li><strong>Puedes dejar campos vacíos:</strong> Los que no son obligatorios (sin asterisco *) son opcionales.</li>
+                <li><strong>Tómate tu tiempo:</strong> Es mejor que respondas con calma que apurado.</li>
+            </ul>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">Progreso: 0%</div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-container">
+            <form id="webForm">
+                
+                <!-- Sección 1: Información Básica -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">1</span>
+                        Información Básica
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Nombre de tu negocio:</label>
+                        <input type="text" id="nombreNegocio" required="" placeholder="Ej: StyleHub">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿A qué te dedicas? (describe en 2-3 líneas):</label>
+                        <textarea id="descripcionNegocio" required="" placeholder="Ej: Vendo ropa moderna y urbana para jóvenes. Tengo tienda física en Bucaramanga y quiero vender también online."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Tienes logo?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="tieneLogo" value="Sí, lo tengo" id="logoSi" required="">
+                                <label for="logoSi">Sí, lo tengo</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="tieneLogo" value="No, necesito ayuda" id="logoNo" required="">
+                                <label for="logoNo">No, necesito ayuda para conseguir uno</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="tieneLogo" value="No sé, ayúdame" id="logoNose" required="">
+                                <label for="logoNose">No sé, ayúdame a decidir</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 2: Objetivo y Público -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">2</span>
+                        Objetivo y Público
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Qué quieres lograr con tu web? (marca todas las que apliquen):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="Que me conozcan y encuentren" id="obj1">
+                                <label for="obj1">Que me conozcan y encuentren mi negocio</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="Que me contacten" id="obj2">
+                                <label for="obj2">Que me contacten (WhatsApp, teléfono, email)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="Mostrar productos/servicios" id="obj3">
+                                <label for="obj3">Mostrar mis productos/servicios</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="Vender online" id="obj4">
+                                <label for="obj4">Vender online (que compren directamente en la web)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="Recibir reservas/citas" id="obj5">
+                                <label for="obj5">Recibir reservas/citas</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="objetivos" value="No sé exactamente" id="obj6">
+                                <label for="obj6">No sé exactamente, ayúdame a definirlo</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Otro objetivo:</label>
+                        <input type="text" id="objetivoOtro" placeholder="Si tienes otro objetivo, descríbelo aquí">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Quién es tu cliente ideal?</label>
+                        <input type="text" id="clienteIdeal" required="" placeholder="Ej: Jóvenes 18-30 años de Bucaramanga, o escribe 'No sé, ayúdame'">
+                    </div>
+                </div>
+
+                <!-- Sección 3: Contenido -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">3</span>
+                        Contenido de tu Web
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Qué secciones necesitas? (marca todas las que quieras):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Inicio/Home" id="sec1">
+                                <label for="sec1">Inicio/Home</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Quiénes Somos" id="sec2">
+                                <label for="sec2">Quiénes Somos / Nosotros</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Productos" id="sec3">
+                                <label for="sec3">Productos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Servicios" id="sec4">
+                                <label for="sec4">Servicios</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Galería" id="sec5">
+                                <label for="sec5">Galería de Fotos/Trabajos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Testimonios" id="sec6">
+                                <label for="sec6">Testimonios de Clientes</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Blog/Noticias" id="sec7">
+                                <label for="sec7">Blog/Noticias</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Preguntas Frecuentes" id="sec8">
+                                <label for="sec8">Preguntas Frecuentes</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="Contacto" id="sec9">
+                                <label for="sec9">Contacto</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="secciones" value="No sé qué secciones necesito" id="sec10">
+                                <label for="sec10">No sé qué secciones necesito, ayúdame</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Otra sección:</label>
+                        <input type="text" id="seccionOtra" placeholder="Si necesitas otra sección específica, descríbela aquí">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Si elegiste Productos o Servicios, ¿cuántos aproximadamente?</label>
+                        <input type="text" id="cantidadProductos" placeholder="Ej: 20 productos, 5 servicios, o escribe 'No sé exactamente'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Tienes el contenido listo?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoTextos" value="Sí, tengo los textos" id="textoSi" required="">
+                                <label for="textoSi">
+                                    Sí, tengo textos/descripciones listos
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoTextos" value="No, necesito ayuda con textos" id="textoNo" required="">
+                                <label for="textoNo">
+                                    No, necesito ayuda con los textos
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoTextos" value="Tengo algunos textos" id="textoParcial" required="">
+                                <label for="textoParcial">
+                                    Tengo algunos textos
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoTextos" value="No sé, ayúdame" id="textoNose" required="">
+                                <label for="textoNose">
+                                    No sé, ayúdame a crear el contenido
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Tienes fotos/imágenes?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoFotos" value="Sí, tengo fotos" id="fotosSi" required="">
+                                <label for="fotosSi">Sí, tengo fotos/imágenes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoFotos" value="No, necesito ayuda con fotos" id="fotosNo" required="">
+                                <label for="fotosNo">No, necesito ayuda para conseguir fotos</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoFotos" value="Tengo algunas fotos" id="fotosParcial" required="">
+                                <label for="fotosParcial">Tengo algunas fotos</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="contenidoFotos" value="No sé, ayúdame" id="fotosNose" required="">
+                                <label for="fotosNose">No sé, ayúdame con las imágenes</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 4: Estilo Visual -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">4</span>
+                        Estilo Visual
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Qué estilo te gusta? (marca máximo 2):</label>
+                        <div class="checkbox-group" id="estiloGroup">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="Moderno y minimalista" id="est1" class="estilo-checkbox">
+                                <label for="est1">Moderno y minimalista</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="Elegante y sofisticado" id="est2" class="estilo-checkbox">
+                                <label for="est2">Elegante y sofisticado</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="Colorido y llamativo" id="est3" class="estilo-checkbox">
+                                <label for="est3">Colorido y llamativo</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="Serio y profesional" id="est4" class="estilo-checkbox">
+                                <label for="est4">Serio y profesional (corporativo)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="Creativo y original" id="est5" class="estilo-checkbox">
+                                <label for="est5">Creativo y original</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="estilo" value="No sé, ayúdame" id="est6" class="estilo-checkbox">
+                                <label for="est6">No sé, ayúdame a elegir</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">¿Tienes colores preferidos?</label>
+                        <input type="text" id="colores" placeholder="Ej: Azul y blanco, Rosa y dorado, o escribe 'No sé' o 'Tú elige'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">¿Hay alguna web que te guste como referencia?</label>
+                        <input type="text" id="webReferencia" placeholder="Puedes pegar el link aquí, enviarlo después o escribir 'No tengo ninguna'">
+                    </div>
+                </div>
+
+                <!-- Sección 5: Funcionalidades -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">5</span>
+                        Funcionalidades
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Qué necesitas en tu web? (marca todas las que quieras):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Formulario de contacto" id="func1">
+                                <label for="func1">Formulario de contacto</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Botón WhatsApp flotante" id="func2">
+                                <label for="func2">Botón de WhatsApp flotante</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Links a redes sociales" id="func3">
+                                <label for="func3">Links a redes sociales</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Mapa de ubicación" id="func4">
+                                <label for="func4">Mapa de ubicación</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Galería de fotos" id="func5">
+                                <label for="func5">Galería de fotos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Carrito de compras" id="func6">
+                                <label for="func6">Carrito de compras</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Botón agendar citas" id="func7">
+                                <label for="func7">Botón para agendar citas/reservas</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="Videos" id="func8">
+                                <label for="func8">Videos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="funcionalidades" value="No sé qué necesito" id="func9">
+                                <label for="func9">No sé qué funcionalidades necesito</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Si elegiste redes sociales, ¿cuáles?</label>
+                        <input type="text" id="redesSociales" placeholder="Ej: Facebook, Instagram, TikTok, o escribe 'No sé'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Otra funcionalidad específica:</label>
+                        <input type="text" id="funcionalidadOtra" placeholder="Si necesitas algo más específico, descríbelo aquí">
+                    </div>
+                </div>
+
+                <!-- Sección 6: Backend -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">6</span>
+                        Gestión y Administración
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Necesitas poder hacer TÚ MISMO estas cosas?</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="Agregar/editar productos sin ayuda" id="back1">
+                                <label for="back1">Agregar/editar productos o servicios sin mi ayuda</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="Ver lista de pedidos" id="back2">
+                                <label for="back2">Ver una lista de pedidos que lleguen a través de la web</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="Gestionar inventario" id="back3">
+                                <label for="back3">Gestionar el inventario/stock automáticamente</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="Sistema de login usuarios" id="back4">
+                                <label for="back4">Que los clientes se registren y puedan hacer login</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="Panel de control completo" id="back5">
+                                <label for="back5">Tener un panel donde yo controle todo el contenido</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="No sé si necesito esto" id="back7">
+                                <label for="back7">No sé si necesito esto, ayúdame a decidir</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="backend" value="No necesito backend" id="back6">
+                                <label for="back6">NO necesito nada de esto (puedo enviarte cambios cuando necesite)</label>
+                            </div>
+                        </div>
+
+                        <div class="alert-box">
+                            <p><strong>💡 Importante:</strong> Si marcaste alguna de las primeras 5 opciones, tu web necesitará BACKEND (costo adicional de +$800.000). Si solo marcaste la última opción, tu paquete actual es suficiente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 7: Información de Contacto -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">7</span>
+                        Información de Contacto
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Datos a mostrar en tu web:</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Teléfono:</label>
+                        <input type="tel" id="telefono" placeholder="Ej: +57 300 123 4567, o deja vacío si no aplica">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">WhatsApp:</label>
+                        <input type="tel" id="whatsapp" required="" placeholder="Ej: +57 300 123 4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email:</label>
+                        <input type="email" id="email" placeholder="Ej: info@tunegocio.com, o deja vacío">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Dirección física:</label>
+                        <input type="text" id="direccion" placeholder="Ej: Calle 45 #23-10, Bucaramanga, o 'No aplica'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Horarios de atención:</label>
+                        <input type="text" id="horarios" placeholder="Ej: Lunes a Viernes 9am - 6pm, o 'No aplica'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Redes sociales (links completos):</label>
+                        <input type="text" id="facebook" placeholder="Facebook: https://facebook.com/tunegocio, o deja vacío">
+                        <input type="text" id="instagram" placeholder="Instagram: https://instagram.com/tunegocio, o deja vacío" style="margin-top: 10px;">
+                        <input type="text" id="tiktok" placeholder="TikTok: https://tiktok.com/@tunegocio, o deja vacío" style="margin-top: 10px;">
+                    </div>
+                </div>
+
+                <!-- Sección 8: Paquete -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">8</span>
+                        Paquete y Entrega
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">¿Qué paquete te interesa?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="paquete" value="BÁSICO - $160.000" id="paq1" required="">
+                                <label for="paq1">
+                                    🌱 BÁSICO - $160.000 | 3-5 días
+                                    <div class="radio-description">Diseño responsive, hasta 3 secciones, formulario de contacto</div>
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="paquete" value="PROFESIONAL - $260.000" id="paq2" required="">
+                                <label for="paq2">
+                                    💼 PROFESIONAL - $260.000 | 7-10 días
+                                    <div class="radio-description">Hasta 6 secciones, animaciones, integración redes sociales, botón WhatsApp</div>
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="paquete" value="PREMIUM - $360.000" id="paq3" required="">
+                                <label for="paq3">
+                                    ⭐ PREMIUM - $360.000 | 10-15 días
+                                    <div class="radio-description">Secciones ilimitadas, 100% personalizado, componentes avanzados, optimización completa</div>
+                                </label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="paquete" value="No sé cuál elegir" id="paq4" required="">
+                                <label for="paq4">
+                                    ❓ No sé cuál elegir
+                                    <div class="radio-description">Ayúdame a elegir el paquete correcto para mi proyecto</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">¿Cuándo necesitas tu web lista?</label>
+                        <input type="text" id="fechaEntrega" placeholder="Ej: En 2 semanas, lo antes posible, no hay prisa, o 'No sé'">
+                    </div>
+                </div>
+
+                <!-- Sección 9: Adicionales -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">9</span>
+                        Servicios Adicionales
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">¿Necesitas alguno de estos servicios? (opcional):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="adicionales" value="Dominio propio (~$60.000/año)" id="adi1">
+                                <label for="adi1">Dominio propio (.com, .co) - ~$60.000/año</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="adicionales" value="Hosting" id="adi2">
+                                <label for="adi2">Hosting - Desde gratis hasta $50.000/año</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="adicionales" value="Correos corporativos (~$30.000/año)" id="adi3">
+                                <label for="adi3">Correos corporativos (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e28b8c848da296978c87858d818b8dcc818d8f">[email&nbsp;protected]</a>) - ~$30.000/año</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="adicionales" value="No sé qué necesito" id="adi4">
+                                <label for="adi4">No sé qué necesito, explícame más</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 10: Comentarios -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <span class="section-number">10</span>
+                        Comentarios Adicionales
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">¿Hay algo más que quieras agregar o alguna necesidad específica?</label>
+                        <textarea id="comentarios" placeholder="Escribe aquí cualquier detalle adicional que quieras compartir..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-container">
+                    <button type="submit" class="submit-btn">📲 Enviar a WhatsApp</button>
+                    <p style="margin-top: 15px; color: var(--gray); font-size: 0.9rem;">
+                        Al hacer clic, se abrirá WhatsApp con toda tu información lista para enviar
+                    </p>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🌐 Webloom - Diseño Web Profesional</p>
+            <p style="margin-top: 10px;">¿Dudas? Escríbeme directamente por <a href="https://wa.me/573154674742">WhatsApp</a></p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Límite de 2 checkboxes en estilo
+        const estiloCheckboxes = document.querySelectorAll('.estilo-checkbox');
+        estiloCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const checkedCount = document.querySelectorAll('.estilo-checkbox:checked').length;
+                if (checkedCount > 2) {
+                    this.checked = false;
+                    alert('Puedes seleccionar máximo 2 estilos');
+                }
+            });
+        });
+
+        // Progress Bar
+        const form = document.getElementById('webForm');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            const requiredInputs = form.querySelectorAll('[required]');
+            let filledCount = 0;
+            
+            requiredInputs.forEach(input => {
+                if (input.type === 'radio') {
+                    const radioGroup = form.querySelectorAll(`[name="${input.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (isChecked && !input.dataset.counted) {
+                        radioGroup.forEach(radio => radio.dataset.counted = 'true');
+                        filledCount++;
+                    }
+                } else if (input.type === 'checkbox') {
+                    const checkboxGroup = form.querySelectorAll(`[name="${input.name}"]`);
+                    const isChecked = Array.from(checkboxGroup).some(cb => cb.checked);
+                    if (isChecked && !input.dataset.counted) {
+                        checkboxGroup.forEach(cb => cb.dataset.counted = 'true');
+                        filledCount++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filledCount++;
+                }
+            });
+
+            const progress = (filledCount / requiredInputs.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `Progreso: ${Math.round(progress)}%`;
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // Form Submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Recopilar datos
+            const nombreNegocio = document.getElementById('nombreNegocio').value;
+            const descripcionNegocio = document.getElementById('descripcionNegocio').value;
+            const tieneLogo = document.querySelector('input[name="tieneLogo"]:checked').value;
+
+            // Objetivos
+            const objetivos = Array.from(document.querySelectorAll('input[name="objetivos"]:checked'))
+                .map(cb => cb.value).join(', ');
+            const objetivoOtro = document.getElementById('objetivoOtro').value;
+            const clienteIdeal = document.getElementById('clienteIdeal').value;
+
+            // Secciones
+            const secciones = Array.from(document.querySelectorAll('input[name="secciones"]:checked'))
+                .map(cb => cb.value).join(', ');
+            const seccionOtra = document.getElementById('seccionOtra').value;
+            const cantidadProductos = document.getElementById('cantidadProductos').value;
+            const contenidoTextos = document.querySelector('input[name="contenidoTextos"]:checked').value;
+            const contenidoFotos = document.querySelector('input[name="contenidoFotos"]:checked').value;
+
+            // Estilo
+            const estilo = Array.from(document.querySelectorAll('input[name="estilo"]:checked'))
+                .map(cb => cb.value).join(', ');
+            const colores = document.getElementById('colores').value;
+            const webReferencia = document.getElementById('webReferencia').value;
+
+            // Funcionalidades
+            const funcionalidades = Array.from(document.querySelectorAll('input[name="funcionalidades"]:checked'))
+                .map(cb => cb.value).join(', ');
+            const redesSociales = document.getElementById('redesSociales').value;
+            const funcionalidadOtra = document.getElementById('funcionalidadOtra').value;
+
+            // Backend
+            const backend = Array.from(document.querySelectorAll('input[name="backend"]:checked'))
+                .map(cb => cb.value).join(', ');
+
+            // Contacto
+            const telefono = document.getElementById('telefono').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const email = document.getElementById('email').value;
+            const direccion = document.getElementById('direccion').value;
+            const horarios = document.getElementById('horarios').value;
+            const facebook = document.getElementById('facebook').value;
+            const instagram = document.getElementById('instagram').value;
+            const tiktok = document.getElementById('tiktok').value;
+
+            // Paquete
+            const paquete = document.querySelector('input[name="paquete"]:checked').value;
+            const fechaEntrega = document.getElementById('fechaEntrega').value;
+
+            // Adicionales
+            const adicionales = Array.from(document.querySelectorAll('input[name="adicionales"]:checked'))
+                .map(cb => cb.value).join(', ');
+
+            // Comentarios
+            const comentarios = document.getElementById('comentarios').value;
+
+            // Crear mensaje de WhatsApp
+            let mensaje = `🌐 *CUESTIONARIO WEB - WEBLOOM*\n\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*1️⃣ INFORMACIÓN BÁSICA*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `📌 Negocio: ${nombreNegocio}\n`;
+            mensaje += `📝 Descripción: ${descripcionNegocio}\n`;
+            mensaje += `🎨 Logo: ${tieneLogo}\n\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*2️⃣ OBJETIVO Y PÚBLICO*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `🎯 Objetivos: ${objetivos}${objetivoOtro ? ` | Otro: ${objetivoOtro}` : ''}\n`;
+            mensaje += `👥 Cliente ideal: ${clienteIdeal}\n\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*3️⃣ CONTENIDO*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `📄 Secciones: ${secciones}${seccionOtra ? ` | Otra: ${seccionOtra}` : ''}\n`;
+            if (cantidadProductos) mensaje += `🔢 Cantidad: ${cantidadProductos}\n`;
+            mensaje += `📝 Textos: ${contenidoTextos}\n`;
+            mensaje += `📸 Fotos: ${contenidoFotos}\n\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*4️⃣ ESTILO VISUAL*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `🎨 Estilo: ${estilo}\n`;
+            if (colores) mensaje += `🌈 Colores: ${colores}\n`;
+            if (webReferencia) mensaje += `🔗 Referencia: ${webReferencia}\n`;
+            mensaje += `\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*5️⃣ FUNCIONALIDADES*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `⚙️ Funcionalidades: ${funcionalidades}\n`;
+            if (redesSociales) mensaje += `📱 Redes: ${redesSociales}\n`;
+            if (funcionalidadOtra) mensaje += `➕ Otra: ${funcionalidadOtra}\n`;
+            mensaje += `\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*6️⃣ GESTIÓN Y BACKEND*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `🔧 Necesidades: ${backend}\n\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*7️⃣ INFORMACIÓN DE CONTACTO*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            if (telefono) mensaje += `📞 Teléfono: ${telefono}\n`;
+            mensaje += `📱 WhatsApp: ${whatsapp}\n`;
+            if (email) mensaje += `📧 Email: ${email}\n`;
+            if (direccion) mensaje += `📍 Dirección: ${direccion}\n`;
+            if (horarios) mensaje += `🕐 Horarios: ${horarios}\n`;
+            if (facebook) mensaje += `🔵 Facebook: ${facebook}\n`;
+            if (instagram) mensaje += `📸 Instagram: ${instagram}\n`;
+            if (tiktok) mensaje += `🎵 TikTok: ${tiktok}\n`;
+            mensaje += `\n`;
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `*8️⃣ PAQUETE*\n`;
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `📦 Paquete elegido: ${paquete}\n`;
+            if (fechaEntrega) mensaje += `📅 Entrega deseada: ${fechaEntrega}\n`;
+            mensaje += `\n`;
+
+            if (adicionales) {
+                mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+                mensaje += `*9️⃣ SERVICIOS ADICIONALES*\n`;
+                mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+                mensaje += `➕ Adicionales: ${adicionales}\n\n`;
+            }
+
+            if (comentarios) {
+                mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+                mensaje += `*🔟 COMENTARIOS ADICIONALES*\n`;
+                mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+                mensaje += `💬 ${comentarios}\n\n`;
+            }
+
+            mensaje += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `¡Gracias por completar el cuestionario! 🎉\n`;
+            mensaje += `Revisaré tu información y te responderé pronto con el concepto y presupuesto final.`;
+
+            // Codificar mensaje para URL
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            
+            // Tu número de WhatsApp
+            const numeroWhatsApp = '573154674742';
+            
+            // Crear link de WhatsApp
+            const whatsappURL = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Actualizar progreso al cargar
+        updateProgress();
+    </script>
+
+
+            <script>// Write JavaScript here</script>
+        
+    
+</body>
